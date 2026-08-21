@@ -4,3 +4,5 @@ __pycache__/
 .DS_Store
 .idea/
 .vscode/
+game_data.db
+test_game_data.db

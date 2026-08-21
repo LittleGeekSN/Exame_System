@@ -2,7 +2,10 @@ import os
 import sqlite3
 from typing import Dict, List
 
-DB_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "game_data.db")
+if os.environ.get("TESTING") == "1":
+    DB_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "test_game_data.db")
+else:
+    DB_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "game_data.db")
 
 
 def get_connection():
@@ -143,6 +146,14 @@ def get_best_score(game_name: str) -> Dict[str, object]:
     if row is None:
         return {"game_name": game_name, "player_name": "-", "score": 0}
     return {"game_name": row["game_name"], "player_name": row["player_name"], "score": row["score"]}
+
+
+def reset_scores():
+    conn = get_connection()
+    conn.execute("DELETE FROM scores")
+    conn.execute("DELETE FROM best_scores")
+    conn.commit()
+    conn.close()
 
 
 init_db()

@@ -3,9 +3,9 @@ import random
 import sys
 
 # Dimensions
-WIDTH = 600
-HEIGHT = 400
-CELL_SIZE = 20
+WIDTH = 800
+HEIGHT = 540
+CELL_SIZE = 27
 
 GRID_WIDTH = WIDTH // CELL_SIZE
 GRID_HEIGHT = HEIGHT // CELL_SIZE

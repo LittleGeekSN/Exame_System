@@ -14,10 +14,10 @@ Ce projet est un menu d’arcade en Python (Pygame) qui regroupe plusieurs mini-
 ## Installation (locale)
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ## Lancer l'application
@@ -53,7 +53,7 @@ python -m app.games.tetris.game
 
 ```bash
 source .venv/bin/activate
-SDL_VIDEODRIVER=dummy python -m pytest --maxfail=1 --disable-warnings -q
+SDL_VIDEODRIVER=dummy python3 -m pytest --maxfail=1 --disable-warnings -q
 ```
 
 - Les tests s'exécutent en mode headless (`SDL_VIDEODRIVER=dummy`) pour éviter les dépendances d'affichage lors de CI.
@@ -105,7 +105,7 @@ bash scripts/clean.sh
 
 ## Dépendances
 
-- `pygame`
+- `pygame-ce` (fourni sous le module d'import `pygame`)
 - `pytest`
 
 ---

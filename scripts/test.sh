@@ -8,6 +8,6 @@ else
   exit 1
 fi
 
-pytest --maxfail=1 --disable-warnings -q
+TESTING=1 pytest --maxfail=1 --disable-warnings -q
 
 echo "Tous les tests sont passés."

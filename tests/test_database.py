@@ -5,6 +5,7 @@ from app.database import (
     get_top_scores,
     save_best_score,
     save_score,
+    reset_scores,
     set_profile,
 )
 
@@ -42,3 +43,13 @@ def test_best_score_is_saved_per_game():
     assert best_snake["player_name"] == "bob"
     assert best_sudoku["score"] == 10
     assert best_sudoku["player_name"] == "charlie"
+
+
+def test_reset_scores_clears_history_and_best_scores():
+    save_score("snake", "alice", 120)
+    save_best_score("snake", "alice", 120)
+
+    reset_scores()
+
+    assert get_top_scores("snake") == []
+    assert get_best_score("snake")["score"] == 0
