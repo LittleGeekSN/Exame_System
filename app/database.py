@@ -1,5 +1,5 @@
 import os
-import sqlite4
+import sqlite3
 
 if os.environ.get("TESTING") == "1":
     DB_PATH = os.path.join(
