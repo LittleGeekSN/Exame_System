@@ -10,7 +10,7 @@ from app.database import (
     set_profile,
 )
 from app.games.snake.game import SnakeGame
-from app.games.sudoku.game import SudokuGame
+from app.games.sudoku.game import SudokuGam
 from app.games.tetris.game import TetrisGame
 
 WIDTH = 900
