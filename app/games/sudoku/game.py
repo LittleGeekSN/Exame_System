@@ -35,9 +35,17 @@ def create_board():
 
 
 def is_valid_move(board, row, col, value):
-    if any(board[row][other_col] == value for other_col in range(GRID_SIZE) if other_col != col):
+    if any(
+        board[row][other_col] == value
+        for other_col in range(GRID_SIZE)
+        if other_col != col
+    ):
         return False
-    if any(board[other_row][col] == value for other_row in range(GRID_SIZE) if other_row != row):
+    if any(
+        board[other_row][col] == value
+        for other_row in range(GRID_SIZE)
+        if other_row != row
+    ):
         return False
     box_row = row // 3 * 3
     box_col = col // 3 * 3
@@ -51,7 +59,12 @@ def is_valid_move(board, row, col, value):
 
 def solve_board(board):
     empty = next(
-        ((row, col) for row in range(GRID_SIZE) for col in range(GRID_SIZE) if board[row][col] == 0),
+        (
+            (row, col)
+            for row in range(GRID_SIZE)
+            for col in range(GRID_SIZE)
+            if board[row][col] == 0
+        ),
         None,
     )
     if empty is None:
@@ -121,13 +134,21 @@ class SudokuGame:
             color = BLACK if row % 3 == 0 else GRAY
             width = 3 if row % 3 == 0 else 1
             pygame.draw.line(
-                self.screen, color, (0, row * CELL_SIZE), (WIDTH, row * CELL_SIZE), width
+                self.screen,
+                color,
+                (0, row * CELL_SIZE),
+                (WIDTH, row * CELL_SIZE),
+                width,
             )
         for col in range(GRID_SIZE + 1):
             color = BLACK if col % 3 == 0 else GRAY
             width = 3 if col % 3 == 0 else 1
             pygame.draw.line(
-                self.screen, color, (col * CELL_SIZE, 0), (col * CELL_SIZE, WIDTH), width
+                self.screen,
+                color,
+                (col * CELL_SIZE, 0),
+                (col * CELL_SIZE, WIDTH),
+                width,
             )
 
         if self.finished:
@@ -178,6 +199,7 @@ class SudokuGame:
             self.draw_board()
             pygame.display.flip()
             self.clock.tick(30)
+
 
 def main():
     SudokuGame().run()

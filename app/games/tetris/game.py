@@ -22,9 +22,13 @@ BLUE = (83, 130, 226)
 ORANGE = (239, 139, 71)
 
 SHAPES = [
-    [[1, 1, 1, 1]], [[1, 1], [1, 1]], [[1, 0, 0], [1, 1, 1]],
-    [[0, 0, 1], [1, 1, 1]], [[1, 1, 0], [0, 1, 1]],
-    [[0, 1, 1], [1, 1, 0]], [[1, 1, 1], [0, 1, 0]],
+    [[1, 1, 1, 1]],
+    [[1, 1], [1, 1]],
+    [[1, 0, 0], [1, 1, 1]],
+    [[0, 0, 1], [1, 1, 1]],
+    [[1, 1, 0], [0, 1, 1]],
+    [[0, 1, 1], [1, 1, 0]],
+    [[1, 1, 1], [0, 1, 0]],
 ]
 COLORS = [CYAN, YELLOW, MAGENTA, GREEN, RED, BLUE, ORANGE]
 
@@ -69,13 +73,18 @@ class TetrisGame:
         return False
 
     def rotate(self, piece):
-        return {"shape": [list(row) for row in zip(*piece["shape"][::-1])], "color": piece["color"]}
+        return {
+            "shape": [list(row) for row in zip(*piece["shape"][::-1])],
+            "color": piece["color"],
+        }
 
     def lock_piece(self):
         for row, values in enumerate(self.current_piece["shape"]):
             for col, value in enumerate(values):
                 if value and self.current_y + row >= 0:
-                    self.board[self.current_y + row][self.current_x + col] = self.current_piece["color"]
+                    self.board[self.current_y + row][self.current_x + col] = (
+                        self.current_piece["color"]
+                    )
         self.clear_lines()
         self.current_piece = self.next_piece
         self.next_piece = self.new_piece()
@@ -94,7 +103,9 @@ class TetrisGame:
             self.score += [0, 100, 300, 500, 800][len(completed)] * self.level
 
     def move(self, delta_x, delta_y):
-        if not self.collides(self.current_piece, self.current_x + delta_x, self.current_y + delta_y):
+        if not self.collides(
+            self.current_piece, self.current_x + delta_x, self.current_y + delta_y
+        ):
             self.current_x += delta_x
             self.current_y += delta_y
             return True
@@ -105,24 +116,34 @@ class TetrisGame:
     def draw_board(self):
         self.screen.fill(BLACK)
         for x in range(GRID_WIDTH + 1):
-            pygame.draw.line(self.screen, GRAY, (x * CELL_SIZE, 0), (x * CELL_SIZE, HEIGHT), 1)
+            pygame.draw.line(
+                self.screen, GRAY, (x * CELL_SIZE, 0), (x * CELL_SIZE, HEIGHT), 1
+            )
         for y in range(GRID_HEIGHT + 1):
-            pygame.draw.line(self.screen, GRAY, (0, y * CELL_SIZE), (WIDTH, y * CELL_SIZE), 1)
+            pygame.draw.line(
+                self.screen, GRAY, (0, y * CELL_SIZE), (WIDTH, y * CELL_SIZE), 1
+            )
         for y in range(GRID_HEIGHT):
             for x in range(GRID_WIDTH):
                 if self.board[y][x]:
-                    rect = pygame.Rect(x * CELL_SIZE, y * CELL_SIZE, CELL_SIZE, CELL_SIZE)
                     self.draw_cell(x, y, self.board[y][x])
 
         for y, row in enumerate(self.current_piece["shape"]):
             for x, value in enumerate(row):
                 if value:
-                    rect = pygame.Rect((self.current_x + x) * CELL_SIZE, (self.current_y + y) * CELL_SIZE, CELL_SIZE, CELL_SIZE)
-                    self.draw_cell(self.current_x + x, self.current_y + y, self.current_piece["color"])
+                    self.draw_cell(
+                        self.current_x + x,
+                        self.current_y + y,
+                        self.current_piece["color"],
+                    )
 
-        score = self.info_font.render(f"SCORE {self.score}   LINES {self.lines}   LEVEL {self.level}", True, WHITE)
+        score = self.info_font.render(
+            f"SCORE {self.score}   LINES {self.lines}   LEVEL {self.level}", True, WHITE
+        )
         self.screen.blit(score, (10, 8))
-        controls = self.info_font.render("ARROWS MOVE   UP ROTATE   SPACE DROP   ESC MENU", True, WHITE)
+        controls = self.info_font.render(
+            "ARROWS MOVE   UP ROTATE   SPACE DROP   ESC MENU", True, WHITE
+        )
         self.screen.blit(controls, (10, HEIGHT - 25))
         if self.game_over:
             message = self.font.render("GAME OVER - ENTER", True, RED)
@@ -130,7 +151,9 @@ class TetrisGame:
 
     def draw_cell(self, x, y, color):
         if 0 <= x < GRID_WIDTH and 0 <= y < GRID_HEIGHT:
-            rect = pygame.Rect(x * CELL_SIZE + 1, y * CELL_SIZE + 1, CELL_SIZE - 2, CELL_SIZE - 2)
+            rect = pygame.Rect(
+                x * CELL_SIZE + 1, y * CELL_SIZE + 1, CELL_SIZE - 2, CELL_SIZE - 2
+            )
             pygame.draw.rect(self.screen, color, rect, border_radius=4)
             pygame.draw.rect(self.screen, WHITE, rect, 1, border_radius=4)
 

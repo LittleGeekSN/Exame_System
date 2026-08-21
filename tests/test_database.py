@@ -3,9 +3,9 @@ from app.database import (
     get_best_score,
     get_profile,
     get_top_scores,
+    reset_scores,
     save_best_score,
     save_score,
-    reset_scores,
     set_profile,
 )
 

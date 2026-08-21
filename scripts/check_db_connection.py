@@ -11,7 +11,9 @@ from app.database import check_database, init_db
 def main():
     init_db()
     status = check_database()
-    print(f"Database check => connected={status['connected']} working={status['working']}")
+    print(
+        f"Database check => connected={status['connected']} working={status['working']}"
+    )
 
     if not status.get("working"):
         print("Database is not working correctly.")

@@ -1,5 +1,4 @@
 import random
-import sys
 
 import pygame
 
@@ -12,7 +11,7 @@ WIDTH = 800
 CELL_SIZE = 27
 GRID_WIDTH = WIDTH // CELL_SIZE
 GRID_HEIGHT = 540 // CELL_SIZE
-HEIGHT = GRID_HEIGHT * CELL_SIZE # 540
+HEIGHT = GRID_HEIGHT * CELL_SIZE  # 540
 
 # Color palette matching launcher theme
 BACKGROUND = (15, 22, 32)
@@ -32,11 +31,17 @@ class SnakeGame:
         self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
         pygame.display.set_caption("Snake")
         self.clock = pygame.time.Clock()
-        
+
         # Load modern fonts
-        self.font = pygame.font.SysFont(["Avenir Next", "Arial", "sans-serif"], 24, bold=True)
-        self.small_font = pygame.font.SysFont(["Avenir Next", "Arial", "sans-serif"], 18)
-        self.big_font = pygame.font.SysFont(["Avenir Next", "Arial", "sans-serif"], 48, bold=True)
+        self.font = pygame.font.SysFont(
+            ["Avenir Next", "Arial", "sans-serif"], 24, bold=True
+        )
+        self.small_font = pygame.font.SysFont(
+            ["Avenir Next", "Arial", "sans-serif"], 18
+        )
+        self.big_font = pygame.font.SysFont(
+            ["Avenir Next", "Arial", "sans-serif"], 48, bold=True
+        )
         self.running = True
 
     def random_food(self, snake):
@@ -62,32 +67,32 @@ class SnakeGame:
                 CELL_SIZE,
                 CELL_SIZE,
             )
-            
+
             if i == 0:
                 # Snake Head (Neon green/teal shade)
                 pygame.draw.rect(self.screen, (50, 220, 100), rect, border_radius=8)
-                
+
                 # Draw cute eyes depending on movement direction
                 eye_color = WHITE
                 pupil_color = BACKGROUND
                 eye_radius = 4
                 pupil_radius = 2
-                
+
                 hx, hy = segment[0] * CELL_SIZE, segment[1] * CELL_SIZE
-                
-                if direction == (1, 0): # Right
+
+                if direction == (1, 0):  # Right
                     eye_left = (hx + CELL_SIZE - 8, hy + 7)
                     eye_right = (hx + CELL_SIZE - 8, hy + CELL_SIZE - 7)
-                elif direction == (-1, 0): # Left
+                elif direction == (-1, 0):  # Left
                     eye_left = (hx + 8, hy + 7)
                     eye_right = (hx + 8, hy + CELL_SIZE - 7)
-                elif direction == (0, 1): # Down
+                elif direction == (0, 1):  # Down
                     eye_left = (hx + 7, hy + CELL_SIZE - 8)
                     eye_right = (hx + CELL_SIZE - 7, hy + CELL_SIZE - 8)
-                else: # Up (0, -1)
+                else:  # Up (0, -1)
                     eye_left = (hx + 7, hy + 8)
                     eye_right = (hx + CELL_SIZE - 7, hy + 8)
-                
+
                 pygame.draw.circle(self.screen, eye_color, eye_left, eye_radius)
                 pygame.draw.circle(self.screen, eye_color, eye_right, eye_radius)
                 pygame.draw.circle(self.screen, pupil_color, eye_left, pupil_radius)
@@ -114,7 +119,7 @@ class SnakeGame:
         badge_rect = pygame.Rect(15, 15, 130, 36)
         pygame.draw.rect(self.screen, PANEL, badge_rect, border_radius=8)
         pygame.draw.rect(self.screen, TEAL, badge_rect, 1, border_radius=8)
-        
+
         txt = self.font.render(f"SCORE : {score}", True, WHITE)
         self.screen.blit(
             txt,
@@ -132,24 +137,39 @@ class SnakeGame:
 
         # Central panel
         panel_width, panel_height = 450, 280
-        panel_rect = pygame.Rect((WIDTH - panel_width) // 2, (HEIGHT - panel_height) // 2, panel_width, panel_height)
+        panel_rect = pygame.Rect(
+            (WIDTH - panel_width) // 2,
+            (HEIGHT - panel_height) // 2,
+            panel_width,
+            panel_height,
+        )
         pygame.draw.rect(self.screen, PANEL, panel_rect, border_radius=12)
         pygame.draw.rect(self.screen, TEAL, panel_rect, 2, border_radius=12)
 
         # Draw text labels
         title = self.big_font.render("JEU EN PAUSE", True, TEAL)
         score_txt = self.font.render(f"Score actuel : {score}", True, WHITE)
-        
+
         info1 = self.small_font.render("C : Continuer", True, WHITE)
         info2 = self.small_font.render("R : Recommencer", True, WHITE)
         info3 = self.small_font.render("BACKSPACE / M : Menu principal", True, CORAL)
 
-        self.screen.blit(title, (WIDTH // 2 - title.get_width() // 2, panel_rect.y + 30))
-        self.screen.blit(score_txt, (WIDTH // 2 - score_txt.get_width() // 2, panel_rect.y + 90))
-        
-        self.screen.blit(info1, (WIDTH // 2 - info1.get_width() // 2, panel_rect.y + 145))
-        self.screen.blit(info2, (WIDTH // 2 - info2.get_width() // 2, panel_rect.y + 185))
-        self.screen.blit(info3, (WIDTH // 2 - info3.get_width() // 2, panel_rect.y + 225))
+        self.screen.blit(
+            title, (WIDTH // 2 - title.get_width() // 2, panel_rect.y + 30)
+        )
+        self.screen.blit(
+            score_txt, (WIDTH // 2 - score_txt.get_width() // 2, panel_rect.y + 90)
+        )
+
+        self.screen.blit(
+            info1, (WIDTH // 2 - info1.get_width() // 2, panel_rect.y + 145)
+        )
+        self.screen.blit(
+            info2, (WIDTH // 2 - info2.get_width() // 2, panel_rect.y + 185)
+        )
+        self.screen.blit(
+            info3, (WIDTH // 2 - info3.get_width() // 2, panel_rect.y + 225)
+        )
 
         pygame.display.flip()
 
@@ -178,22 +198,37 @@ class SnakeGame:
 
         # Central panel
         panel_width, panel_height = 450, 280
-        panel_rect = pygame.Rect((WIDTH - panel_width) // 2, (HEIGHT - panel_height) // 2, panel_width, panel_height)
+        panel_rect = pygame.Rect(
+            (WIDTH - panel_width) // 2,
+            (HEIGHT - panel_height) // 2,
+            panel_width,
+            panel_height,
+        )
         pygame.draw.rect(self.screen, PANEL, panel_rect, border_radius=12)
         pygame.draw.rect(self.screen, RED, panel_rect, 2, border_radius=12)
 
         # Render labels
         title = self.big_font.render("GAME OVER", True, RED)
         score_txt = self.font.render(f"Score : {score}", True, WHITE)
-        
-        info1 = self.small_font.render("R : Rejouer", True, WHITE)
-        info2 = self.small_font.render("BACKSPACE / M / ESC : Menu principal", True, TEAL)
 
-        self.screen.blit(title, (WIDTH // 2 - title.get_width() // 2, panel_rect.y + 35))
-        self.screen.blit(score_txt, (WIDTH // 2 - score_txt.get_width() // 2, panel_rect.y + 100))
-        
-        self.screen.blit(info1, (WIDTH // 2 - info1.get_width() // 2, panel_rect.y + 165))
-        self.screen.blit(info2, (WIDTH // 2 - info2.get_width() // 2, panel_rect.y + 210))
+        info1 = self.small_font.render("R : Rejouer", True, WHITE)
+        info2 = self.small_font.render(
+            "BACKSPACE / M / ESC : Menu principal", True, TEAL
+        )
+
+        self.screen.blit(
+            title, (WIDTH // 2 - title.get_width() // 2, panel_rect.y + 35)
+        )
+        self.screen.blit(
+            score_txt, (WIDTH // 2 - score_txt.get_width() // 2, panel_rect.y + 100)
+        )
+
+        self.screen.blit(
+            info1, (WIDTH // 2 - info1.get_width() // 2, panel_rect.y + 165)
+        )
+        self.screen.blit(
+            info2, (WIDTH // 2 - info2.get_width() // 2, panel_rect.y + 210)
+        )
 
         pygame.display.flip()
 
@@ -204,7 +239,12 @@ class SnakeGame:
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_r:
                         return "restart"
-                    if event.key in (pygame.K_m, pygame.K_BACKSPACE, pygame.K_DELETE, pygame.K_ESCAPE):
+                    if event.key in (
+                        pygame.K_m,
+                        pygame.K_BACKSPACE,
+                        pygame.K_DELETE,
+                        pygame.K_ESCAPE,
+                    ):
                         return "menu"
             self.clock.tick(30)
 
@@ -216,7 +256,7 @@ class SnakeGame:
                     return
                 elif result == "restart":
                     continue
-                
+
                 # Otherwise result is the final score integer
                 choice = self.game_over_screen(result)
                 if choice == "menu":
@@ -243,7 +283,11 @@ class SnakeGame:
                         save_best_score("snake", player_name, score)
                     return "quit"
                 if event.type == pygame.KEYDOWN:
-                    if event.key in (pygame.K_ESCAPE, pygame.K_BACKSPACE, pygame.K_DELETE):
+                    if event.key in (
+                        pygame.K_ESCAPE,
+                        pygame.K_BACKSPACE,
+                        pygame.K_DELETE,
+                    ):
                         choice = self.pause_screen(score)
                         if choice == "resume":
                             pass
@@ -255,7 +299,7 @@ class SnakeGame:
                                 save_score("snake", player_name, score)
                                 save_best_score("snake", player_name, score)
                             return "menu"
-                    
+
                     elif event.key == pygame.K_UP and direction != (0, 1):
                         next_direction = (0, -1)
                     elif event.key == pygame.K_DOWN and direction != (0, -1):
@@ -274,7 +318,12 @@ class SnakeGame:
                 head_x = (head_x + GRID_WIDTH) % GRID_WIDTH
                 head_y = (head_y + GRID_HEIGHT) % GRID_HEIGHT
                 new_head = (head_x, head_y)
-            elif head_x < 0 or head_x >= GRID_WIDTH or head_y < 0 or head_y >= GRID_HEIGHT:
+            elif (
+                head_x < 0
+                or head_x >= GRID_WIDTH
+                or head_y < 0
+                or head_y >= GRID_HEIGHT
+            ):
                 return score
 
             if new_head in snake:
@@ -294,7 +343,7 @@ class SnakeGame:
             self.draw_food(food)
             self.draw_snake(snake, direction)
             self.draw_score(score)
-            
+
             pygame.display.flip()
             self.clock.tick(speed)
 

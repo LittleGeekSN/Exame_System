@@ -1,4 +1,3 @@
-import pytest
 from app import snake
 from app.games.snake.config import settings
 
@@ -12,7 +11,7 @@ def test_random_food_not_on_snake():
 
 
 def test_random_food_change():
-    snake_body = [(x, 0) for x in range(0, snake.GRID_WIDTH)]
+    snake_body = [(x, 0) for x in range(snake.GRID_WIDTH)]
     food = snake.random_food(snake_body)
     assert food not in snake_body
     assert 0 <= food[0] < snake.GRID_WIDTH

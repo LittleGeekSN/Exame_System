@@ -1,9 +1,10 @@
 import os
 import sqlite3
-from typing import Dict, List
 
 if os.environ.get("TESTING") == "1":
-    DB_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "test_game_data.db")
+    DB_PATH = os.path.join(
+        os.path.dirname(os.path.dirname(__file__)), "test_game_data.db"
+    )
 else:
     DB_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "game_data.db")
 
@@ -46,29 +47,25 @@ def init_db():
         )
         """
     )
-    conn.execute(
-        "INSERT OR IGNORE INTO profile (id, player_name) VALUES (1, 'Joueur')"
-    )
+    conn.execute("INSERT OR IGNORE INTO profile (id, player_name) VALUES (1, 'Joueur')")
     conn.commit()
     conn.close()
 
 
-def check_database() -> Dict[str, bool]:
+def check_database() -> dict[str, bool]:
     try:
         conn = get_connection()
         conn.execute("SELECT 1")
         conn.close()
         return {"connected": True, "working": True}
-    except Exception:
+    except Exception:  # noqa: BLE001
         return {"connected": False, "working": False}
 
 
 def set_profile(player_name: str):
     clean_name = (player_name or "Joueur").strip() or "Joueur"
     conn = get_connection()
-    existing = conn.execute(
-        "SELECT 1 FROM profile WHERE id = 1"
-    ).fetchone()
+    existing = conn.execute("SELECT 1 FROM profile WHERE id = 1").fetchone()
     if existing:
         conn.execute(
             "UPDATE profile SET player_name = ? WHERE id = 1",
@@ -83,11 +80,9 @@ def set_profile(player_name: str):
     conn.close()
 
 
-def get_profile() -> Dict[str, str]:
+def get_profile() -> dict[str, str]:
     conn = get_connection()
-    row = conn.execute(
-        "SELECT player_name FROM profile WHERE id = 1"
-    ).fetchone()
+    row = conn.execute("SELECT player_name FROM profile WHERE id = 1").fetchone()
     conn.close()
     if row is None:
         return {"player_name": "Joueur"}
@@ -104,7 +99,7 @@ def save_score(game_name: str, player_name: str, score: int):
     conn.close()
 
 
-def get_top_scores(game_name: str, limit: int = 10) -> List[Dict[str, object]]:
+def get_top_scores(game_name: str, limit: int = 10) -> list[dict[str, object]]:
     conn = get_connection()
     rows = conn.execute(
         "SELECT game_name, player_name, score, created_at FROM scores WHERE game_name = ? ORDER BY score DESC, created_at DESC LIMIT ?",
@@ -135,7 +130,7 @@ def save_best_score(game_name: str, player_name: str, score: int):
     conn.close()
 
 
-def get_best_score(game_name: str) -> Dict[str, object]:
+def get_best_score(game_name: str) -> dict[str, object]:
     conn = get_connection()
     row = conn.execute(
         "SELECT game_name, player_name, score FROM best_scores WHERE game_name = ?",
@@ -145,7 +140,11 @@ def get_best_score(game_name: str) -> Dict[str, object]:
 
     if row is None:
         return {"game_name": game_name, "player_name": "-", "score": 0}
-    return {"game_name": row["game_name"], "player_name": row["player_name"], "score": row["score"]}
+    return {
+        "game_name": row["game_name"],
+        "player_name": row["player_name"],
+        "score": row["score"],
+    }
 
 
 def reset_scores():

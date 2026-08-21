@@ -1,6 +1,7 @@
-import pygame
 import random
 import sys
+
+import pygame
 
 # Dimensions
 WIDTH = 800
@@ -147,12 +148,7 @@ def game():
         head_y = snake[0][1] + direction[1]
         new_head = (head_x, head_y)
 
-        if (
-            head_x < 0
-            or head_x >= GRID_WIDTH
-            or head_y < 0
-            or head_y >= GRID_HEIGHT
-        ):
+        if head_x < 0 or head_x >= GRID_WIDTH or head_y < 0 or head_y >= GRID_HEIGHT:
             return score
 
         if new_head in snake:

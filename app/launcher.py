@@ -1,8 +1,14 @@
-import sys
+from typing import ClassVar
 
 import pygame
 
-from app.database import check_database, get_best_score, get_profile, reset_scores, set_profile
+from app.database import (
+    check_database,
+    get_best_score,
+    get_profile,
+    reset_scores,
+    set_profile,
+)
 from app.games.snake.game import SnakeGame
 from app.games.sudoku.game import SudokuGame
 from app.games.tetris.game import TetrisGame
@@ -22,7 +28,7 @@ RED = (255, 105, 105)
 
 
 class GameLauncher:
-    options = [
+    options: ClassVar[list[tuple[str, str]]] = [
         ("1 - Snake", "snake"),
         ("2 - Sudoku", "sudoku"),
         ("3 - Tetris", "tetris"),
@@ -95,14 +101,20 @@ class GameLauncher:
             pygame.draw.rect(self.screen, row_color, row, border_radius=8)
             pygame.draw.rect(self.screen, border_color, row, 1, border_radius=8)
             if selected:
-                pygame.draw.rect(self.screen, TEAL, (40, row.y, 5, row.height), border_radius=3)
+                pygame.draw.rect(
+                    self.screen, TEAL, (40, row.y, 5, row.height), border_radius=3
+                )
             color = BACKGROUND if selected else WHITE
             text = self.font.render(label, True, color)
             self.screen.blit(text, (64, row.y + (row.height - text.get_height()) // 2))
-            hint = self.small_font.render("ENTER", True, BACKGROUND if selected else MUTED)
+            hint = self.small_font.render(
+                "ENTER", True, BACKGROUND if selected else MUTED
+            )
             self.screen.blit(hint, (775, row.y + 17))
 
-        footer = self.small_font.render("ARROW KEYS  MOVE     ENTER  PLAY     Q  EXIT", True, MUTED)
+        footer = self.small_font.render(
+            "ARROW KEYS  MOVE     ENTER  PLAY     Q  EXIT", True, MUTED
+        )
         self.screen.blit(footer, (40, 610))
 
     def draw_background(self):
@@ -140,7 +152,9 @@ class GameLauncher:
         self.screen.blit(title, (40, 38))
         pygame.draw.line(self.screen, TEAL, (40, 116), (860, 116), 2)
 
-        hint = self.small_font.render(f"CURRENT NAME  /  {current_name.upper()}", True, MUTED)
+        hint = self.small_font.render(
+            f"CURRENT NAME  /  {current_name.upper()}", True, MUTED
+        )
         self.screen.blit(hint, (40, 145))
 
         help_text = self.font.render("Enter a new player name", True, WHITE)
@@ -166,7 +180,11 @@ class GameLauncher:
                         return
                     elif event.key == pygame.K_BACKSPACE:
                         input_name = input_name[:-1]
-                    elif event.unicode and event.unicode.isprintable() and len(input_name) < 16:
+                    elif (
+                        event.unicode
+                        and event.unicode.isprintable()
+                        and len(input_name) < 16
+                    ):
                         input_name += event.unicode
 
             self.draw_background()
@@ -178,7 +196,9 @@ class GameLauncher:
             pygame.draw.rect(self.screen, TEAL, input_box, 2, border_radius=8)
             input_surface = self.font.render(input_name, True, TEAL)
             self.screen.blit(input_surface, (58, 249))
-            helper = self.small_font.render("ENTER  SAVE     R  RESET SCORES     ESC  CANCEL", True, MUTED)
+            helper = self.small_font.render(
+                "ENTER  SAVE     R  RESET SCORES     ESC  CANCEL", True, MUTED
+            )
             self.screen.blit(helper, (40, 320))
             pygame.display.flip()
 
@@ -187,9 +207,13 @@ class GameLauncher:
             self.draw_background()
             title = self.title_font.render("RESET SCORES?", True, CORAL)
             self.screen.blit(title, (40, 55))
-            message = self.font.render("This will erase every saved score.", True, WHITE)
+            message = self.font.render(
+                "This will erase every saved score.", True, WHITE
+            )
             self.screen.blit(message, (40, 145))
-            helper = self.small_font.render("Y  CONFIRM        N / ESC  CANCEL", True, MUTED)
+            helper = self.small_font.render(
+                "Y  CONFIRM        N / ESC  CANCEL", True, MUTED
+            )
             self.screen.blit(helper, (40, 220))
             pygame.display.flip()
 
@@ -218,7 +242,7 @@ class GameLauncher:
                     elif event.key == pygame.K_DOWN:
                         self.move_selection(1)
                     elif event.key == pygame.K_RETURN:
-                        label, game_name = self.options[self.selected_index]
+                        _, game_name = self.options[self.selected_index]
                         if game_name == "snake":
                             SnakeGame().run()
                             self.restore_display()
